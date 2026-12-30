@@ -1,0 +1,4 @@
+certs/
+secrets/
+.git/
+README.md

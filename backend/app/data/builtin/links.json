@@ -1,0 +1,1066 @@
+[
+ {
+  "_key": "contacts-page",
+  "title": "যোগাযোগ / শাখার ঠিকানা",
+  "english": "Contacts",
+  "about": "সব শাখা, সেন্টার ও সেলের ঠিকানা ও ফোন নম্বর",
+  "link": "https://quantummethod.org.bd/bn/contacts"
+ },
+ {
+  "_key": "bdd5ba88-9c9a-11eb-9972-a1f5c57894bf",
+  "title": "মিডিয়া",
+  "english": "Media",
+  "about": "মিডিয়া: অডিও, ভিডিও, ছবি",
+  "link": "https://media.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "574f9662-9c9a-11eb-80c6-e5bd618852b8",
+  "title": "মেডিটেশন",
+  "english": "Meditation",
+  "about": "মেডিটেশন: অনলাইনে মেডিটেশন শোনা, মেডিটেশনের তালিকা ও কোর্সের তারিখ",
+  "link": "https://meditation.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "25fed060-9d3f-11ea-b216-2e7b0c6572a8",
+  "title": "করোনা জয়",
+  "english": "Corona Joy",
+  "about": "করোনা জয়",
+  "link": "https://coronajoy.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "b106e4b2-8869-11ea-97d7-630b1e3ca377",
+  "title": "হাদীস",
+  "english": "hadith",
+  "about": "হাদীস শরীফ বাংলা মর্মবাণী",
+  "link": "https://hadith.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "c58228a4-742b-11ea-8d59-9384de91d0a3",
+  "title": "নিউজলেটার",
+  "english": "Newsletter",
+  "about": "নিউজলেটার",
+  "link": "https://newsletter.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "f75414aa-69fe-11ea-b773-9dba1b69133c",
+  "title": "শুদ্ধাচার",
+  "english": "Manner",
+  "about": "শুদ্ধাচার",
+  "link": "https://manner.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "de2285a8-4919-11ea-b648-c597200f7ab1",
+  "title": "সাদাকায়ন",
+  "english": "sadakaion",
+  "about": "সাদাকায়ন: সাপ্তাহিক আলোচনা ও মেডিটেশন প্রোগ্রাম",
+  "link": "https://sadakaion.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "92541594-2bfd-11ea-9dd3-c117df92fc9b",
+  "title": "বই",
+  "english": "Book",
+  "about": "বই অনলাইনে পড়া",
+  "link": "https://book.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "4ac1c836-0d57-11e9-b9f7-fb6ade4e360a",
+  "title": "স্পিচ",
+  "english": "Speech",
+  "about": "স্পিচ / আলোচনা",
+  "link": "https://speech.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "15f0025c-ed05-11e8-82ea-cb357188f530",
+  "title": "গল্প",
+  "english": "Story",
+  "about": "গল্প",
+  "link": "https://story.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "19c9e48c-a300-11e8-bc44-ee431446ad97",
+  "title": "কোরাম",
+  "english": "Qorum",
+  "about": "কোরাম",
+  "link": "https://qorum.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "a856a07a-1c99-11e8-94d6-2aa12e6d312e",
+  "title": "ভার্চুয়াল ভাইরাস",
+  "english": "Virtual virus",
+  "about": "ভার্চুয়াল ভাইরাস: স্ক্রিন আসক্তি নিয়ে সচেতনতা",
+  "link": "https://virtualvirus.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "b50dd0a0-0d2f-11e8-81d2-9468934cfdf5",
+  "title": "অনলাইন দান",
+  "english": "Donate Online",
+  "about": "অনলাইনে দান / যাকাত / ফি পরিশোধ",
+  "link": "https://donate.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "c1739f68-bc0e-11e7-90af-0d6b92a1d8d7",
+  "title": "অটোসাজেশন",
+  "english": "Autosuggestion",
+  "about": "অটোসাজেশন",
+  "link": "https://autosuggestion.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "9e45f8fe-c125-11e6-9411-11c1d413bb14",
+  "title": "কোয়ান্টাম মেথড",
+  "english": "Quantum Method",
+  "about": "কোয়ান্টাম ফাউন্ডেশনের মূল ওয়েবসাইট: পরিচিতি, কোর্স, কার্যক্রম, খবর, যোগাযোগ",
+  "link": "https://quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "7ac2b4b6-75cc-11e6-acad-5c8b1f94fb2c",
+  "title": "লিখি",
+  "english": "Likhi",
+  "about": "লিখি",
+  "link": "https://likhi.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "354e1e5c-75cc-11e6-a12a-638b9a331154",
+  "title": "প্রশ্নোত্তর",
+  "english": "Question",
+  "about": "প্রশ্নোত্তর: গুরুজীর কাছে করা প্রশ্ন ও উত্তর",
+  "link": "https://question.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "18698452-75cc-11e6-a85e-9272e8b0f101",
+  "title": "কোয়ান্টাপিডিয়া",
+  "english": "Quantapedia",
+  "about": "কোয়ান্টাপিডিয়া: পরিভাষা ও ব্যাখ্যা",
+  "link": "https://quantapedia.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "cd1f6cec-75ca-11e6-89a6-04c9d69513df",
+  "title": "অবিচুয়ারি",
+  "english": "Obituary",
+  "about": "অবিচুয়ারি / শোক সংবাদ",
+  "link": "https://obituary.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "add49402-75ca-11e6-b7ee-2fff9b544c3f",
+  "title": "অনুভূতি",
+  "english": "Feelings",
+  "about": "অনুভূতি: অংশগ্রহণকারীদের অভিজ্ঞতা",
+  "link": "https://feelings.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "95c3bdd4-75ca-11e6-95e0-78e7e5d0ed67",
+  "title": "আর্টিকেল",
+  "english": "Article",
+  "about": "আর্টিকেল / প্রবন্ধ",
+  "link": "https://article.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "74a731f8-75ca-11e6-8abd-b74867e9f491",
+  "title": "ভিডিও",
+  "english": "Video",
+  "about": "ভিডিও",
+  "link": "https://video.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "4f2b102a-75ca-11e6-bc09-f3b716fd45ce",
+  "title": "দোয়া",
+  "english": "Wish",
+  "about": "দোয়া",
+  "link": "https://wish.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "350ea062-75ca-11e6-b8fd-708afffd4c68",
+  "title": "প্রকাশনা",
+  "english": "Publication",
+  "about": "প্রকাশনা: বই, বুলেটিন, ব্রোশিউর, অডিও, ওয়ালপেপার ডাউনলোড",
+  "link": "https://publication.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "19596c3a-75ca-11e6-abdd-d935f4b99161",
+  "title": "ইভেন্ট",
+  "english": "Event",
+  "about": "প্রোগ্রাম / ইভেন্টের সময়সূচি ও রেজিস্ট্রেশন",
+  "link": "https://event.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "f2d7ea96-75c9-11e6-a5fa-6159fad0b93d",
+  "title": "আল-কোরআন",
+  "english": "Al Quran",
+  "about": "আল কোরআন বাংলা মর্মবাণী",
+  "link": "https://alquran.org.bd"
+ },
+ {
+  "_key": "631e0aca-75c9-11e6-8bff-e037ac0b9b30",
+  "title": "কোয়ান্টামম",
+  "english": "Quantumom",
+  "about": "কোয়ান্টামম, লামা: ধ্যান, সেবা ও শিক্ষা কেন্দ্র",
+  "link": "https://quantumom.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "2d874016-75c9-11e6-b7a3-e1b901d0f571",
+  "title": "কসমোস্কুল",
+  "english": "Cosmo School",
+  "about": "কোয়ান্টাম কসমো স্কুল ও কলেজ (লামা, বান্দরবান)",
+  "link": "https://cosmoschool.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "1019ff28-75c9-11e6-9fda-4c17a490339d",
+  "title": "দান",
+  "english": "Charity",
+  "about": "দান কার্যক্রম: মাটির ব্যাংক, সেবা প্রকল্প, দান দেওয়ার উপায়",
+  "link": "https://charity.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "fb94be76-75c8-11e6-8073-3d7746fc26ea",
+  "title": "যাকাত",
+  "english": "Zakat",
+  "about": "যাকাত: যাকাত ফান্ড, হিসাব ও যাকাত দেওয়ার উপায়",
+  "link": "https://zakat.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "e034fa24-75c8-11e6-8139-d7f9d178f5bb",
+  "title": "রমজান",
+  "english": "Ramadan",
+  "about": "রমজান: সেহরি-ইফতারের সময়সূচি, খতমে কোরআন, আলোচনা",
+  "link": "https://ramadan.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "b4595328-75c8-11e6-af9f-da882989bf49",
+  "title": "রক্তদান",
+  "english": "Blood",
+  "about": "স্বেচ্ছা রক্তদান কার্যক্রম: রক্তদাতা হওয়া, রক্তের প্রয়োজন, কোয়ান্টাম ল্যাব",
+  "link": "https://blood.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "643783f6-75c8-11e6-a9d3-5ba8ccd41d18",
+  "title": "সাফল্য",
+  "english": "Success",
+  "about": "সাফল্য: সাফল্যগাথা ও সফলতার সূত্র",
+  "link": "https://success.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "487fe8ec-75c8-11e6-8937-b6f5b3c15732",
+  "title": "শিক্ষার্থী",
+  "english": "Student",
+  "about": "শিক্ষার্থীদের জন্য: পড়াশোনা, মনোযোগ, ক্যারিয়ার",
+  "link": "https://student.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "ffad0be0-75c7-11e6-8d84-4856557ae9f8",
+  "title": "ব্যায়াম",
+  "english": "Yoga",
+  "about": "কোয়ান্টাম ব্যায়াম (ইয়োগা)",
+  "link": "https://yoga.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "e2fab736-75c7-11e6-a801-7ac36bf6559a",
+  "title": "হৃদরোগ",
+  "english": "Heart",
+  "about": "কোয়ান্টাম হার্ট ক্লাব: হৃদরোগ নিরাময় ও প্রতিরোধ",
+  "link": "https://heart.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "b9a89e0c-75c7-11e6-aba5-2495af3851a1",
+  "title": "হিলিং",
+  "english": "Healing",
+  "about": "হিলিং / নিরাময় কার্যক্রম",
+  "link": "https://healing.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "90e557ee-75c7-11e6-94d4-f19bc64e0022",
+  "title": "পরিবার",
+  "english": "Family",
+  "about": "পরিবার: দাম্পত্য, সন্তান পালন, পারিবারিক জীবন",
+  "link": "https://family.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "1c5d1ab0-75c7-11e6-8fed-89aca4abc315",
+  "title": "কোয়ান্টাম",
+  "english": "Quantum",
+  "about": "কোয়ান্টাম: পরিচিতি ও দর্শন",
+  "link": "https://quantum.quantummethod.org.bd/bn"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/khatme-jamali",
+  "title": "খতমে জামালি (সকল অডিও)",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/khatme-jamali"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/khatme-kamali",
+  "title": "খতমে কামালি",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/khatme-kamali"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/updates",
+  "title": "ওয়েবে নতুন (সব আপডেট)",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/updates"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/qstream",
+  "title": "কিউ-স্ট্রিম (লাইভ)",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/qstream"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/bd-map",
+  "title": "বাংলাদেশ ম্যাপ (সেন্টার/শাখা)",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/bd-map"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/questionnaire",
+  "title": "প্রশ্নমালা (Questionnaire)",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/questionnaire"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/dhan-sondha-25",
+  "title": "ধনসন্ধা ২০২৫",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/dhan-sondha-25"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/dhan-sondha-26",
+  "title": "ধনসন্ধা ২০২৬",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/dhan-sondha-26"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/dhansondha-gallery-25",
+  "title": "ধনসন্ধা গ্যালারি ২০২৫",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/dhansondha-gallery-25"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/dhansondha-gallery-26",
+  "title": "ধনসন্ধা গ্যালারি ২০২৬",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/dhansondha-gallery-26"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/total-fitness-day",
+  "title": "টোটাল ফিটনেস ডে",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/total-fitness-day"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/total-fitness-day/2023",
+  "title": "টোটাল ফিটনেস ডে ২০২৩",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/total-fitness-day/2023"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/wmd22-contest",
+  "title": "বিশ্ব মেডিটেশন দিবস ২০২২ প্রতিযোগিতা",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/wmd22-contest"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/wmd22-contest-details",
+  "title": "WMD22 প্রতিযোগিতার বিস্তারিত",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/wmd22-contest-details"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/wmd22-contest-gallery",
+  "title": "WMD22 প্রতিযোগিতা গ্যালারি",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/wmd22-contest-gallery"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/folder-qmcourse-202508",
+  "title": "কোয়ান্টাম মেথড কোর্স ফোল্ডার (আগস্ট ২০২৫)",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/folder-qmcourse-202508"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/list/static_content?tag=self-development",
+  "title": "৩৮টি আত্মউন্নয়নমূলক কার্যক্রম",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/list/static_content?tag=self-development"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/list/static_content?tag=social-service",
+  "title": "৩৬টি সেবা কার্যক্রম",
+  "english": "",
+  "about": "মূল সাইট — বিশেষ পাতা",
+  "link": "https://quantummethod.org.bd/bn/list/static_content?tag=social-service"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/meditation-list/meditation",
+  "title": "সকল মেডিটেশন",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/meditation-list/meditation"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/archive",
+  "title": "আর্কাইভ",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/archive"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/audio",
+  "title": "অডিও",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/audio"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/list/article/meditation_related_magazine",
+  "title": "চিকিৎসাবিজ্ঞানের আলোকে মেডিটেশন",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/list/article/meditation_related_magazine"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/wmd21",
+  "title": "বিশ্ব মেডিটেশন দিবস ২০২১",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/wmd21"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/wmd21-contest",
+  "title": "WMD21 প্রতিযোগিতা",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/wmd21-contest"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/wmd21-contest-gallery",
+  "title": "WMD21 প্রতিযোগিতা গ্যালারি",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/wmd21-contest-gallery"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd/bn/wmd22",
+  "title": "বিশ্ব মেডিটেশন দিবস ২০২২",
+  "english": "",
+  "about": "মেডিটেশন — বিশেষ পাতা",
+  "link": "https://meditation.quantummethod.org.bd/bn/wmd22"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/all-yoga-list",
+  "title": "সব যোগাসন",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/all-yoga-list"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/yoga-for-cure",
+  "title": "রোগ নিরাময়ে যোগ",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/yoga-for-cure"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/yoga-for-care",
+  "title": "সুস্থতা রক্ষায় যোগ",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/yoga-for-care"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/yoga-suggestion",
+  "title": "যোগ পরামর্শ",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/yoga-suggestion"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/compare",
+  "title": "তুলনা (Compare)",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/compare"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/course-includes",
+  "title": "কোর্সে যা থাকছে",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/course-includes"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/faq",
+  "title": "সাধারণ জিজ্ঞাসা (FAQ)",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/faq"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd/bn/registration",
+  "title": "রেজিস্ট্রেশন",
+  "english": "",
+  "about": "ব্যায়াম (যোগ) — বিশেষ পাতা",
+  "link": "https://yoga.quantummethod.org.bd/bn/registration"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/akheri-doa",
+  "title": "আখেরি দোয়া",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/akheri-doa"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/khatme-quran",
+  "title": "খতমে কোরআন",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/khatme-quran"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/khatme-quran-qstream",
+  "title": "খতমে কোরআন — কিউ-স্ট্রিম",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/khatme-quran-qstream"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/noishaion",
+  "title": "নৈশায়ন",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/noishaion"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/noishaion-2024",
+  "title": "নৈশায়ন ২০২৪",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/noishaion-2024"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/noishaion-2025",
+  "title": "নৈশায়ন ২০২৫",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/noishaion-2025"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/noishaion-2026",
+  "title": "নৈশায়ন ২০২৬",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/noishaion-2026"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/quran-mormobani",
+  "title": "কোরআনের মর্মবাণী",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/quran-mormobani"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/quran-mormobani-arabic-bangla",
+  "title": "কোরআনের মর্মবাণী (আরবি-বাংলা)",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/quran-mormobani-arabic-bangla"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/ramadan-schedule",
+  "title": "রমজান সময়সূচি",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/ramadan-schedule"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/streaming",
+  "title": "লাইভ স্ট্রিমিং",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/streaming"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/eid-mulakat-gallery",
+  "title": "ঈদ মোলাকাত গ্যালারি",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/eid-mulakat-gallery"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/donate",
+  "title": "দান",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/donate"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd/bn/amol-list/static_content/ramadan-quran-amol",
+  "title": "রমজানের আমল",
+  "english": "",
+  "about": "রমজান — বিশেষ পাতা",
+  "link": "https://ramadan.quantummethod.org.bd/bn/amol-list/static_content/ramadan-quran-amol"
+ },
+ {
+  "_key": "page:https://zakat.quantummethod.org.bd/bn/zakat-calculator",
+  "title": "যাকাত ক্যালকুলেটর",
+  "english": "",
+  "about": "যাকাত — বিশেষ পাতা",
+  "link": "https://zakat.quantummethod.org.bd/bn/zakat-calculator"
+ },
+ {
+  "_key": "page:https://zakat.quantummethod.org.bd/bn/list/question/zakat-site-question",
+  "title": "যাকাত প্রশ্নোত্তর",
+  "english": "",
+  "about": "যাকাত — বিশেষ পাতা",
+  "link": "https://zakat.quantummethod.org.bd/bn/list/question/zakat-site-question"
+ },
+ {
+  "_key": "page:https://cosmoschool.quantummethod.org.bd/bn/subornojoyonti-gallery",
+  "title": "সুবর্ণজয়ন্তী গ্যালারি",
+  "english": "",
+  "about": "কসমোস্কুল — বিশেষ পাতা",
+  "link": "https://cosmoschool.quantummethod.org.bd/bn/subornojoyonti-gallery"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/blood-demand",
+  "title": "এখন রক্তের প্রয়োজন",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/blood-demand"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/donor-health-check",
+  "title": "রক্তদাতার স্বাস্থ্য পরীক্ষা",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/donor-health-check"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/history",
+  "title": "ইতিহাস",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/history"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/donor-list/platinum",
+  "title": "৫০ বার রক্তদাতা (প্লাটিনাম)",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/donor-list/platinum"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/donor-list/golden",
+  "title": "২৫ বার রক্তদাতা (গোল্ডেন)",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/donor-list/golden"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/donor-list/silver",
+  "title": "১০ বার রক্তদাতা (সিলভার)",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/donor-list/silver"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd/bn/donor-list/regular",
+  "title": "৩ বার রক্তদাতা (রেগুলার)",
+  "english": "",
+  "about": "রক্তদান — বিশেষ পাতা",
+  "link": "https://blood.quantummethod.org.bd/bn/donor-list/regular"
+ },
+ {
+  "_key": "page:https://news.quantummethod.org.bd/bn/news",
+  "title": "নিউজ",
+  "english": "",
+  "about": "নিউজ — বিশেষ পাতা",
+  "link": "https://news.quantummethod.org.bd/bn/news"
+ },
+ {
+  "_key": "page:https://news.quantummethod.org.bd/bn/media",
+  "title": "মিডিয়া",
+  "english": "",
+  "about": "নিউজ — বিশেষ পাতা",
+  "link": "https://news.quantummethod.org.bd/bn/media"
+ },
+ {
+  "_key": "page:https://news.quantummethod.org.bd/bn/media/video",
+  "title": "মিডিয়া ভিডিও",
+  "english": "",
+  "about": "নিউজ — বিশেষ পাতা",
+  "link": "https://news.quantummethod.org.bd/bn/media/video"
+ },
+ {
+  "_key": "page:https://news.quantummethod.org.bd/bn/quantapedia",
+  "title": "কোয়ান্টাপিডিয়া",
+  "english": "",
+  "about": "নিউজ — বিশেষ পাতা",
+  "link": "https://news.quantummethod.org.bd/bn/quantapedia"
+ },
+ {
+  "_key": "page:https://news.quantummethod.org.bd/bn/news/type/open_discussion",
+  "title": "মুক্ত আলোচনা",
+  "english": "",
+  "about": "নিউজ — বিশেষ পাতা",
+  "link": "https://news.quantummethod.org.bd/bn/news/type/open_discussion"
+ },
+ {
+  "_key": "page:https://hadith.quantummethod.org.bd/bn/hadiths",
+  "title": "হাদীস তালিকা",
+  "english": "",
+  "about": "হাদীস — বিশেষ পাতা",
+  "link": "https://hadith.quantummethod.org.bd/bn/hadiths"
+ },
+ {
+  "_key": "page:https://hadith.quantummethod.org.bd/bn/hadith-card-gallery",
+  "title": "হাদীস কার্ড গ্যালারি",
+  "english": "",
+  "about": "হাদীস — বিশেষ পাতা",
+  "link": "https://hadith.quantummethod.org.bd/bn/hadith-card-gallery"
+ },
+ {
+  "_key": "page:https://hadith.quantummethod.org.bd/bn/gallery",
+  "title": "গ্যালারি",
+  "english": "",
+  "about": "হাদীস — বিশেষ পাতা",
+  "link": "https://hadith.quantummethod.org.bd/bn/gallery"
+ },
+ {
+  "_key": "page:https://hadith.quantummethod.org.bd/bn/app/hadith",
+  "title": "হাদীস অ্যাপ",
+  "english": "",
+  "about": "হাদীস — বিশেষ পাতা",
+  "link": "https://hadith.quantummethod.org.bd/bn/app/hadith"
+ },
+ {
+  "_key": "page:https://newsletter.quantummethod.org.bd/bn/subscribe",
+  "title": "সাবস্ক্রাইব",
+  "english": "",
+  "about": "নিউজলেটার — বিশেষ পাতা",
+  "link": "https://newsletter.quantummethod.org.bd/bn/subscribe"
+ },
+ {
+  "_key": "page:https://wish.quantummethod.org.bd",
+  "title": "দোয়ার আবেদন (তালিকা)",
+  "english": "",
+  "about": "দোয়া — বিশেষ পাতা",
+  "link": "https://wish.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://wish.quantummethod.org.bd/donate",
+  "title": "দান",
+  "english": "",
+  "about": "দোয়া — বিশেষ পাতা",
+  "link": "https://wish.quantummethod.org.bd/donate"
+ },
+ {
+  "_key": "page:https://yogafoundation.com.bd/bn/forms/course-registration-form",
+  "title": "কোর্স অনলাইন রেজিস্ট্রেশন",
+  "english": "",
+  "about": "অন্যান্য — বিশেষ পাতা",
+  "link": "https://yogafoundation.com.bd/bn/forms/course-registration-form"
+ },
+ {
+  "_key": "page:https://play.google.com/store/apps/dev?id=8233075406625343733",
+  "title": "কোয়ান্টাম অ্যাপস (Google Play)",
+  "english": "",
+  "about": "অন্যান্য — বিশেষ পাতা",
+  "link": "https://play.google.com/store/apps/dev?id=8233075406625343733"
+ },
+ {
+  "_key": "page:https://apps.apple.com/us/developer/quantum-foundation/id1229434135",
+  "title": "কোয়ান্টাম অ্যাপস (App Store)",
+  "english": "",
+  "about": "অন্যান্য — বিশেষ পাতা",
+  "link": "https://apps.apple.com/us/developer/quantum-foundation/id1229434135"
+ },
+ {
+  "_key": "page:https://autosuggestion.quantummethod.org.bd",
+  "title": "আজকের অটোসাজেশন — ১০০১ অটোসাজেশন",
+  "english": "",
+  "about": "সাইট ম্যাপ (homepage_section)",
+  "link": "https://autosuggestion.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/list/feelings?tag=wise_opinion_about_meditation",
+  "title": "গুণীজনদের অনুভূতি",
+  "english": "",
+  "about": "সাইট ম্যাপ (homepage_section)",
+  "link": "https://quantummethod.org.bd/bn/list/feelings?tag=wise_opinion_about_meditation"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd/bn/list/article",
+  "title": "article.quantummethod.org.bd (সর্বশেষ আর্টিকেল)",
+  "english": "",
+  "about": "সাইট ম্যাপ (homepage_section)",
+  "link": "https://quantummethod.org.bd/bn/list/article"
+ },
+ {
+  "_key": "page:https://publication.quantummethod.org.bd",
+  "title": "publication.quantummethod.org.bd (প্রকাশনা)",
+  "english": "",
+  "about": "সাইট ম্যাপ (homepage_section)",
+  "link": "https://publication.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://meditation.quantummethod.org.bd",
+  "title": "মেডিটেশন",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://meditation.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://coronajoy.quantummethod.org.bd",
+  "title": "করোনা জয়",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://coronajoy.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://sadakaion.quantummethod.org.bd",
+  "title": "সাদাকায়ন",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://sadakaion.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://quantummethod.org.bd",
+  "title": "কোয়ান্টাম মেথড",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://quantumom.quantummethod.org.bd",
+  "title": "কোয়ান্টামম",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://quantumom.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://cosmoschool.quantummethod.org.bd",
+  "title": "কসমোস্কুল",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://cosmoschool.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://charity.quantummethod.org.bd",
+  "title": "দান",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://charity.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://zakat.quantummethod.org.bd",
+  "title": "যাকাত",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://zakat.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://ramadan.quantummethod.org.bd",
+  "title": "রমজান",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://ramadan.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://blood.quantummethod.org.bd",
+  "title": "রক্তদান",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://blood.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://success.quantummethod.org.bd",
+  "title": "সাফল্য",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://success.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://student.quantummethod.org.bd",
+  "title": "শিক্ষার্থী",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://student.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://yoga.quantummethod.org.bd",
+  "title": "ব্যায়াম",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://yoga.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://heart.quantummethod.org.bd",
+  "title": "হৃদরোগ",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://heart.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://healing.quantummethod.org.bd",
+  "title": "হিলিং",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://healing.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://family.quantummethod.org.bd",
+  "title": "পরিবার",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://family.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://quantum.quantummethod.org.bd",
+  "title": "কোয়ান্টাম",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_theme)",
+  "link": "https://quantum.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://media.quantummethod.org.bd",
+  "title": "মিডিয়া",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://media.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://hadith.quantummethod.org.bd",
+  "title": "হাদীস",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://hadith.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://newsletter.quantummethod.org.bd",
+  "title": "নিউজলেটার",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://newsletter.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://manner.quantummethod.org.bd",
+  "title": "শুদ্ধাচার",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://manner.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://book.quantummethod.org.bd",
+  "title": "বই",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://book.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://speech.quantummethod.org.bd",
+  "title": "স্পিচ",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://speech.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://story.quantummethod.org.bd",
+  "title": "গল্প",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://story.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://qorum.quantummethod.org.bd",
+  "title": "কোরাম",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://qorum.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://donate.quantummethod.org.bd",
+  "title": "অনলাইন দান",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://donate.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://question.quantummethod.org.bd",
+  "title": "প্রশ্নোত্তর",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://question.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://quantapedia.quantummethod.org.bd",
+  "title": "কোয়ান্টাপিডিয়া",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://quantapedia.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://obituary.quantummethod.org.bd",
+  "title": "অবিচুয়ারি",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://obituary.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://feelings.quantummethod.org.bd",
+  "title": "অনুভূতি",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://feelings.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://article.quantummethod.org.bd",
+  "title": "আর্টিকেল",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://article.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://video.quantummethod.org.bd",
+  "title": "ভিডিও",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://video.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://event.quantummethod.org.bd",
+  "title": "ইভেন্ট",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_content_app)",
+  "link": "https://event.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://virtualvirus.quantummethod.org.bd",
+  "title": "ভার্চুয়াল ভাইরাস",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_other)",
+  "link": "https://virtualvirus.quantummethod.org.bd"
+ },
+ {
+  "_key": "page:https://likhi.quantummethod.org.bd",
+  "title": "লিখি",
+  "english": "",
+  "about": "সাইট ম্যাপ (subsite_other)",
+  "link": "https://likhi.quantummethod.org.bd"
+ }
+]

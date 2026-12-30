@@ -1,0 +1,4 @@
+The ringtones in this folder come from the Android Open Source Project (platform/frameworks/base, data/sounds),
+Copyright The Android Open Source Project, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0). Changed: converted from Ogg to MP3 and set to the same loudness.
+classic = Ring_Classic_02, digital = Ring_Digital_02; the others keep their Android name.

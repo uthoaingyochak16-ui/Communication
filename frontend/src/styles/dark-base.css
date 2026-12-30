@@ -1,0 +1,155 @@
+/* Dark mode — the hand-written base (html.dark). The colour classes themselves are mapped in dark-theme.css
+   (generated: npm run gen:dark). Nothing here changes the light look: every rule starts with html.dark.
+   Page #1B1D1F (user's colour) < card #242729 < raised #2D3034. Decorative dividers #3B4044 (subtle, as in light
+   mode); input / control borders #747D86 (≥ 3:1 on page, card and chip). Bright text is the warm off-white #F4F1EA (user's choice);
+   white text on coloured buttons stays white. */
+
+html.dark { color-scheme: dark; }
+html.dark:root,
+html.dark body { background-color: #1b1d1f; color: #f4f1ea; }
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 { color: #f4f1ea; }
+/* index.css forces these grey text classes darker (!important) for light mode — the dark versions must win too */
+html.dark .text-slate-300, html.dark .text-slate-400, html.dark .text-slate-500, html.dark .text-slate-600,
+html.dark .text-gray-400, html.dark .text-gray-500, html.dark .text-gray-600,
+html.dark .text-zinc-400, html.dark .text-zinc-500, html.dark .text-zinc-600 { color: #aab2bf !important; }
+html.dark .text-slate-200, html.dark .text-slate-100, html.dark .text-gray-300, html.dark .text-zinc-300 { color: #8e97a6 !important; }
+html.dark .text-slate-700, html.dark .text-slate-800, html.dark .text-gray-700, html.dark .text-zinc-700 { color: #f4f1ea !important; }
+
+/* form fields without their own colour class */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html.dark textarea,
+html.dark select { background-color: #1f2225; color: #f4f1ea; border-color: #747d86; }
+html.dark ::placeholder { color: #96a0b0 !important; opacity: 1; } /* !important: placeholder:text-slate-400 gets index.css's dark grey */
+/* faded text (counts, hints) must stay readable */
+html.dark span.opacity-70:not(:hover), html.dark span.opacity-80:not(:hover), html.dark button.opacity-70:not(:hover):not(:disabled) { opacity: 1; }
+html.dark option { background-color: #242729; color: #f4f1ea !important; } /* some lists colour their options inline for light */
+/* the pages' own <style> .input:focus is white with a pale ring: dark field, soft blue ring */
+html.dark .input:focus { background-color: #1f2225; border-color: #84adff; box-shadow: 0 0 0 3px rgb(132 173 255 / 0.25); }
+
+/* colours chosen in JS (index.css .qf-tone): same hue, lightened to ≥ 4.5:1; a chip's ground is solid, so it stays
+   readable on a tinted (late) row too */
+html.dark .qf-tone { color: color-mix(in srgb, var(--tone, #aab2bf) 45%, #f4f1ea); }
+html.dark .qf-tone-chip { background-color: color-mix(in srgb, var(--tone, #aab2bf) 20%, #242729); border-color: color-mix(in srgb, var(--tone, #aab2bf) 50%, #242729); }
+
+/* the daily report form colours its text in its own <style> */
+html.dark .qf-report-form, html.dark .qf-report-form h4, html.dark .qf-report-form label, html.dark .qf-report-form label > span:not(.relative),
+html.dark .qf-report-form input:not(.qf-date-native), html.dark .qf-report-form textarea, html.dark .qf-report-form select { color: #f4f1ea; }
+html.dark .qf-report-form .qf-auto-box { background: #203930; border-color: #38755c; }
+html.dark .qf-report-form ::placeholder { color: #96a0b0; }
+html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+html.dark input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.85); }
+html.dark :focus-visible { outline-color: #84adff; }
+
+/* scrollbars */
+html.dark * { scrollbar-color: #6d757d transparent; }
+html.dark ::-webkit-scrollbar-thumb { background-color: #6d757d; }
+html.dark .qf-sidebar:hover .qf-sidebar-scroll { scrollbar-color: #7b838b transparent; }
+html.dark .qf-sidebar:hover .qf-sidebar-scroll::-webkit-scrollbar-thumb { background-color: #7b838b; }
+html.dark .qf-hover-scroll:hover, html.dark .qf-hover-scroll:focus-within { scrollbar-color: #7b838b transparent; }
+html.dark .qf-hover-scroll:hover::-webkit-scrollbar-thumb, html.dark .qf-hover-scroll:focus-within::-webkit-scrollbar-thumb { background-color: #7b838b; }
+
+/* previews of mail / report templates stay as they will look (white) */
+html.dark iframe { background-color: #ffffff; color-scheme: light; }
+
+/* shadows: softer on dark (black, not the light theme's blue-grey) */
+html.dark .shadow-sm, html.dark .shadow, html.dark .shadow-md, html.dark .shadow-lg, html.dark .shadow-xl, html.dark .shadow-2xl {
+  --tw-shadow-color: rgb(0 0 0 / 0.45);
+  --tw-shadow: var(--tw-shadow-colored);
+}
+
+/* tables and lists styled in index.css */
+html.dark main table tbody > tr:hover > td { box-shadow: inset 0 1px 0 rgb(132 173 255 / 0.25), inset 0 -1px 0 rgb(132 173 255 / 0.25); }
+html.dark .task-list-table th, html.dark .task-list-table td { border-right-color: #3b4044; }
+html.dark .task-list-table thead th,
+html.dark .qf-sticky-column-head,
+html.dark .qf-sticky-column-head th { background-color: #242729; }
+html.dark .qf-sticky-column-head { box-shadow: 0 1px 0 #3b4044, 0 4px 8px rgb(0 0 0 / 0.35); }
+html.dark .qf-sticky-column-head.qf-head-indigo,
+html.dark .qf-sticky-column-head.qf-head-indigo th { background-color: #3730a3; color: #fff; }
+html.dark .qf-sticky-bar { background: linear-gradient(to bottom, rgb(27 29 31 / 0.82), rgb(27 29 31 / 0.5)); }
+html.dark tr[data-most-important="true"] > td { background-color: #452a2a !important; }
+html.dark tr[data-most-important="true"]:hover > td { background-color: #523232 !important; }
+/* late follow-ups (FollowupsPage data-overdue): amber instead of red (user, 28 Dec 2026) — the row keeps almost the card's
+   own colour; only the left bar, the date and its button carry the colour. [data-overdue] twice: beats dark-theme.css */
+html.dark [data-overdue="true"][data-overdue]:not(:hover) { background-color: #2c2a26; }
+html.dark [data-overdue="true"][data-overdue], html.dark [data-overdue="true"] .border-\[\#FECDCA\] { border-color: #4a443a; }
+html.dark tr[data-overdue="true"][data-overdue]:not(:hover) > td:first-child { border-left-color: #d9a441; }
+html.dark [data-overdue="true"] .text-\[\#B42318\], html.dark [data-overdue="true"].text-\[\#B42318\] { color: #ecc27a; }
+html.dark [data-overdue="true"] button.text-\[\#B42318\] { border-color: #a07c3c; }
+html.dark [data-overdue="true"] button.text-\[\#B42318\]:hover { background-color: #3a3426; }
+@media (max-width: 767px) { html.dark .qf-stack tr { border-color: #3b4044; } }
+
+/* instruction / rich text boxes */
+html.dark .qf-instruction a { color: #84adff; }
+html.dark .qf-instruction strong, html.dark .qf-instruction b { color: #f4f1ea; }
+html.dark .qf-instruction td, html.dark .qf-instruction th { border-color: #3b4044; }
+
+/* the phone's bottom bar is an SVG shape with a white fill; its label / icon colours are inline styles (light
+   mode) — dark needs !important: labels #AAB2BF (7:1), the open tab #F4F1EA, its icon a light violet (5.2:1) */
+html.dark .mbn-pop { box-shadow: 0 0 0 3px #242729; }
+html.dark span.mbn-pop { background-color: #2d3034; }
+html.dark nav[aria-label="নিচের নেভিগেশন"] svg path { fill: #242729; }
+html.dark nav[aria-label="নিচের নেভিগেশন"] svg { filter: drop-shadow(0 -2px 12px rgb(0 0 0 / 0.5)) !important; }
+html.dark nav[aria-label="নিচের নেভিগেশন"] a, html.dark nav[aria-label="নিচের নেভিগেশন"] button { color: #aab2bf !important; }
+html.dark nav[aria-label="নিচের নেভিগেশন"] .ti-quantum-ai { color: #a897ed !important; }
+html.dark nav[aria-label="নিচের নেভিগেশন"] a[aria-current="page"] { color: #f4f1ea !important; }
+html.dark nav[aria-label="নিচের নেভিগেশন"] .mbn-pop > span[aria-hidden="true"] { background-color: #a897ed !important; }
+
+/* phone Home (MobileHome.jsx): the page is the plain dark page (its light-blue page colour would turn navy and
+   swallow the cards); section tiles and count icons get their colours from inline light tones, so in dark each
+   one becomes a dark tint of its own colour (color-mix with the tile's text colour); the loading shimmer dims */
+html.dark div.mh-page { background-color: #1b1d1f; }
+html.dark .mh-page a.group > span.rounded-\[20px\],
+html.dark .mh-page a > span.h-\[34px\].rounded-full {
+  background: #2d3034 !important;
+  background: color-mix(in srgb, currentColor 22%, #2d3034) !important;
+}
+html.dark .mh-page a.group > span.rounded-\[20px\] { border-color: rgb(59 64 68 / 0.9); }
+html.dark .mh-shimmer { background: linear-gradient(90deg, #3b4044 0%, #4a5056 50%, #3b4044 100%); background-size: 160px 100%; }
+
+/* people cards (groups / users) */
+html.dark .pc-card { --pc-cover-end: #242729; background: #242729; border-color: #3b4044; }
+html.dark .pc-cover { background: linear-gradient(135deg, #1b2440, #16203a 55%, #242729); }
+html.dark .pc-initial span { box-shadow: 0 0 0 3px #242729; }
+html.dark .pc-dot { border-color: #242729; }
+html.dark .pc-menu-btn { background: rgb(23 28 35 / 0.92); border-color: #3b4044; color: #c4cad4; }
+html.dark .pc-name { color: #f4f1ea; }
+html.dark .pc-t0 { background: #0f2e2b; color: #5fe0cf; }
+html.dark .pc-t1 { background: #261c45; color: #c4b5fd; }
+html.dark .pc-t2 { background: #0e2a3d; color: #7dd3fc; }
+html.dark .pc-t3 { background: #172554; color: #93c5fd; }
+html.dark .pc-more, html.dark .pc-actions button { background: #222a35; color: #c4cad4; }
+html.dark .pc-none { background: #3a2a10; color: #fbbf6a; }
+html.dark .pc-off { background: #3b1a18; color: #fca5a5; }
+html.dark .pc-actions .pc-chat:hover { background: #0f2e2b; color: #5fe0cf; }
+html.dark .pc-actions .pc-group:hover { background: #261c45; color: #c4b5fd; }
+
+/* theme row (profile menu / side menu): the chosen button sits lighter than its track in dark */
+html.dark [data-theme-segment] [aria-checked="true"] { background-color: #2c3440; color: #a9c1ff; }
+
+/* hand-drawn SVG charts (PerformanceCharts.jsx): axis text, grid, the chosen day */
+html.dark svg text[fill="#667085" i] { fill: #adb5c2; }
+html.dark svg text[fill="#17368F" i] { fill: #a9c1ff; }
+html.dark svg line[stroke="#E4E7EC" i] { stroke: #3b4044; }
+html.dark svg rect[fill="#EEF4FF" i] { fill: #2d3034; }
+
+/* charts (Recharts): their colours are written in JS for light mode; CSS beats SVG attributes, so dark mode
+   restyles them here without touching the JS. Grid / cursor soft, axis text readable (≥ 4.5:1), and the series
+   colours below 3:1 on a dark card turned lighter (same hue). */
+html.dark .recharts-cartesian-grid line { stroke: #3b4044; }
+html.dark .recharts-cartesian-axis-line, html.dark .recharts-cartesian-axis-tick-line { stroke: #6d757d; }
+html.dark .recharts-cartesian-axis-tick-value, html.dark .recharts-cartesian-axis-tick-value tspan,
+html.dark .recharts-polar-angle-axis-tick-value, html.dark .recharts-label { fill: #adb5c2; }
+html.dark .recharts-tooltip-cursor { fill: #2d3034; stroke: #3b4044; }
+html.dark .recharts-default-tooltip { background-color: #242729 !important; border-color: #3b4044 !important; color: #f4f1ea; }
+html.dark .recharts-legend-item-text { color: #adb5c2 !important; }
+html.dark .recharts-wrapper [fill="#2554C7" i] { fill: #537cdf; }
+html.dark .recharts-wrapper [stroke="#2554C7" i] { stroke: #537cdf; }
+html.dark .recharts-wrapper [fill="#B54708" i] { fill: #e08652; }
+html.dark .recharts-wrapper [stroke="#B54708" i] { stroke: #e08652; }
+html.dark .recharts-wrapper [fill="#C11574" i] { fill: #e052a0; }
+html.dark .recharts-wrapper [stroke="#C11574" i] { stroke: #e052a0; }
+html.dark .recharts-wrapper [fill="#067647" i] { fill: #52e0a4; }
+html.dark .recharts-wrapper [stroke="#067647" i] { stroke: #52e0a4; }
+html.dark .recharts-wrapper [fill="#B42318" i] { fill: #e05c52; }
+html.dark .recharts-wrapper [stroke="#B42318" i] { stroke: #e05c52; }

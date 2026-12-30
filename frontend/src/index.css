@@ -1,0 +1,789 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Kalpurush";
+  src: url("./assets/fonts/Kalpurush.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* A consistent visual affordance for every data list: rows subtly respond to
+   a pointer, including read-only lists that do not have their own row style. */
+main table tbody > tr {
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+main table tbody > tr:hover > td {
+  box-shadow: inset 0 1px 0 rgba(37, 84, 199, 0.22), inset 0 -1px 0 rgba(37, 84, 199, 0.22);
+}
+
+@layer base {
+  :root {
+    color: #21242A;
+    background-color: #F8FAFC;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Fluid base size: every Tailwind rem value (text, padding, gaps, heights)
+     scales with it, so laptops, tablets and phones get a compact, balanced UI
+     instead of desktop-sized blocks. */
+  /* One fixed font for the whole software (bundled in src/styles/fonts.js), never the
+     browser / OS default. Form controls do not inherit it in every browser — force it. */
+  html {
+    font-family: "DM Sans", "Noto Sans Bengali", sans-serif;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (max-width: 1535px) {
+    html { font-size: 15px; }
+  }
+
+  @media (max-width: 1279px) {
+    html { font-size: 14.5px; }
+  }
+
+  @media (max-width: 767px) {
+    html { font-size: 14px; }
+  }
+
+  button, input, select, textarea, optgroup {
+    font-family: inherit;
+  }
+
+  body {
+    @apply bg-bg font-sans;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #21242A;
+  }
+
+  p,
+  li,
+  label,
+  span,
+  td,
+  th,
+  button,
+  input,
+  textarea,
+  select {
+    color: inherit;
+    line-height: 1.5;
+    font-weight: 550;
+    /* inherit (not 1rem): a <span> inside a text-xs block must stay text-xs */
+    font-size: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #101923;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+  }
+
+  h5 {
+    font-size: 1.05rem;
+  }
+
+  h6 {
+    font-size: 1rem;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  .text-slate-300,
+  .text-slate-400,
+  .text-slate-500,
+  .text-slate-600,
+  .text-gray-400,
+  .text-gray-500,
+  .text-gray-600,
+  .text-zinc-400,
+  .text-zinc-500,
+  .text-zinc-600 {
+    color: #364152 !important;
+  }
+
+  .text-slate-200,
+  .text-slate-100,
+  .text-gray-300,
+  .text-zinc-300 {
+    color: #4B5563 !important;
+  }
+
+  .text-slate-700,
+  .text-slate-800,
+  .text-gray-700,
+  .text-zinc-700 {
+    color: #21242A !important;
+  }
+}
+
+/* Keep landing-page overflow usable without showing a scrollbar. */
+.landing-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.landing-scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Every top-level admin route uses the same available application window.
+   Intentional widths inside modals and nested forms remain untouched. */
+.admin-main > .mx-auto,
+.admin-main > main.mx-auto,
+.admin-main > div.mx-auto {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* The pinned list scrollbar is the primary bar; keep the duplicate native bar hidden. */
+/* A list that touches both edges of the work area: undoes the side padding of <main> (AdminApp --qf-px); user, 22 Dec 2026 */
+.qf-edge {
+  margin-inline: calc(-1 * var(--qf-px, 0px));
+}
+/* guest profile: its boxes (header, tabs, tab content, leads) are strips from edge to edge */
+.qf-strips > header, .qf-strips > nav, .qf-strips > section > *, .qf-strips article[data-lead], .qf-strips .qf-stack tr {
+  border-inline-width: 0;
+  border-radius: 0;
+}
+.qf-strips > header { border-top-width: 0; }
+
+.list-scroll-area {
+  scrollbar-width: none;
+}
+
+.list-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+.qf-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.qf-sidebar-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.qf-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.qf-sidebar-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: transparent;
+}
+
+.qf-sidebar:hover .qf-sidebar-scroll {
+  scrollbar-color: #98A2B3 transparent;
+}
+
+.qf-sidebar:hover .qf-sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: #98A2B3;
+}
+
+/* A list whose scrollbar shows only while the mouse is over it (user, 14 Dec 2026: team chat list) —
+   scrolling itself (wheel, touch, keyboard) always works. */
+.qf-hover-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.qf-hover-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.qf-hover-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.qf-hover-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: transparent;
+}
+
+.qf-hover-scroll:hover,
+.qf-hover-scroll:focus-within {
+  scrollbar-color: #98A2B3 transparent;
+}
+
+.qf-hover-scroll:hover::-webkit-scrollbar-thumb,
+.qf-hover-scroll:focus-within::-webkit-scrollbar-thumb {
+  background-color: #98A2B3;
+}
+
+/* Data tables keep every cell on one line and use horizontal scrolling when
+   the available width is smaller than the columns need. */
+.single-row-list > table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+}
+
+.single-row-list > table th,
+.single-row-list > table td {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Keep dense admin lists readable on narrow screens; horizontal scrolling is
+   preferable to wrapping columns into an unreadable stack. */
+.list-scroll-area > table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+}
+
+.list-scroll-area > table.task-list-table {
+  width: max-content;
+  min-width: 720px;
+  table-layout: auto;
+}
+
+.list-scroll-area > table th,
+.list-scroll-area > table td {
+  white-space: nowrap;
+}
+
+.list-scroll-area > table.task-list-table th,
+.list-scroll-area > table.task-list-table td {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+@media (min-width: 1024px) {
+  .list-scroll-area > table.task-list-table {
+    width: 100%;
+    min-width: 100%;
+    table-layout: fixed;
+  }
+
+  .list-scroll-area > table.task-list-table th,
+  .list-scroll-area > table.task-list-table td {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .list-scroll-area > table th,
+  .list-scroll-area > table td {
+    padding: 0.55rem 0.65rem !important;
+    font-size: 0.68rem;
+  }
+
+  .list-scroll-area > table.task-list-table {
+    width: max-content;
+    min-width: 720px;
+    table-layout: auto;
+  }
+}
+
+@layer components {
+  .back-button {
+    display: none;
+  }
+
+  .task-list-table th,
+  .task-list-table td {
+    min-width: 0;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    overflow-wrap: anywhere;
+    border-right: 1px solid #e9edf2;
+  }
+
+  .task-list-table th:last-child,
+  .task-list-table td:last-child {
+    border-right: 0;
+  }
+
+  .single-row-list > table th,
+  .single-row-list > table td {
+    min-width: max-content;
+  }
+
+  .task-list-table thead th {
+    background-color: #f8fafc;
+    line-height: 1.2;
+  }
+}
+
+.list-scroll-area > table.task-list-table td.task-remarks-cell {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (min-width: 768px) {
+  .sidebar-collapsed > main > .mx-auto {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+/* ── People cards (User List) ─────────────────────────────────────────────
+   Compact photo cards: cover photo (or initial), online dot, "⋯" menu, group pills,
+   and two icon actions. */
+.pc-grid { display: grid; grid-template-columns: repeat(auto-fill, 136px); justify-content: center; gap: 7px; }
+.pc-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: #fff; border: 1px solid #e4e7ec; border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, .07); cursor: pointer;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.pc-card:hover { transform: translateY(-2px); border-color: #84ded3; box-shadow: 0 8px 20px rgba(16, 24, 40, .12); z-index: 20; }
+.pc-card:focus-within { z-index: 20; }
+.pc-card:focus-visible { outline: 2px solid #84ded3; outline-offset: 2px; }
+.pc-cover {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, #e0e7ff, #eef2ff 55%, #f8fafc);
+}
+.pc-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s; }
+/* user profile cards: a taller (square) photo, same card width — faces are not cut off */
+.pc-cover.pc-cover--tall { aspect-ratio: 1 / 1; }
+.pc-cover.pc-cover--tall img { object-position: center 20%; }
+.pc-card:hover .pc-cover img { transform: scale(1.03); }
+.pc-initial { position: absolute; inset: 0; display: grid; place-items: center; }
+.pc-initial span {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 18px; font-weight: 800; color: #fff;
+  background: #2554c7;
+  box-shadow: 0 0 0 3px #fff;
+}
+.pc-dot { position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; background: #667085; }
+.pc-dot.on { background: #12b76a; box-shadow: 0 0 0 2px rgba(18, 183, 106, .25); }
+.pc-menu { position: absolute; right: 5px; top: 5px; z-index: 25; }
+.pc-menu-btn {
+  width: 22px; height: 22px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid #e4e7ec; border-radius: 50%; background: rgba(255, 255, 255, .92);
+  color: #344054; box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
+}
+.pc-menu-btn:hover { border-color: #0e9384; color: #0e9384; }
+.pc-body { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 4px; padding: 6px 7px 7px; }
+.pc-name { width: 100%; min-width: 0; font-size: 12.5px; font-weight: 1000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #101828; }
+.pc-pills { display: flex; flex-wrap: wrap; gap: 3px; min-height: 18px; }
+.pc-pill {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%;
+  padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 850;
+}
+.pc-pill > span { min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: inherit; font-weight: inherit; line-height: 1.3; }
+.pc-t0 { background: #e6f7f5; color: #0b6e63; }
+.pc-t1 { background: #ede9fe; color: #5b21b6; }
+.pc-t2 { background: #e0f2fe; color: #0369a1; }
+.pc-t3 { background: #dbeafe; color: #1e40af; }
+.pc-more { background: #f2f4f7; color: #667085; }
+.pc-none { background: #fff6e5; color: #b54708; }
+.pc-off { background: #fef3f2; color: #b42318; }
+.pc-nogroup { background: #d92d20; color: #fff; }
+.pc-inactive .pc-cover { filter: grayscale(1); opacity: 0.6; }
+.pc-actions { display: flex; gap: 5px; margin-top: auto; padding-top: 2px; }
+.pc-actions button {
+  flex: 1; min-width: 0; min-height: 28px; padding: 0 5px; display: grid; place-items: center; cursor: pointer;
+  white-space: nowrap; font-size: 10px; font-weight: 900;
+  border: 0; border-radius: 7px; background: #f2f4f7; color: #344054; transition: background .15s, color .15s;
+}
+/* join / cancel request: the text wraps to two lines instead of shrinking */
+.pc-actions .pc-join { white-space: normal; line-height: 1.15; padding: 3px 6px; font-size: 10.5px; text-align: center; overflow-wrap: anywhere; }
+.pc-actions .pc-chat:hover { background: #d3f1ec; color: #0b6e63; }
+.pc-actions .pc-group:hover { background: #ede9fe; color: #5b21b6; }
+@media (min-width: 640px) { .pc-grid { gap: 10px; } }
+
+@keyframes event-copy-pop {
+  0% { transform: scale(.82); opacity: .35; }
+  55% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+.event-copy-success { animation: event-copy-pop .38s ease-out; }
+
+/* Priority must remain visible even when stage/category row colours exist. */
+tr.task-most-important,
+tr.task-most-important > td,
+tr[data-most-important="true"],
+tr[data-most-important="true"] > td { background-color: #fecaca !important; }
+tr.task-most-important:hover,
+tr.task-most-important:hover > td,
+tr[data-most-important="true"]:hover,
+tr[data-most-important="true"]:hover > td { background-color: #fca5a5 !important; }
+
+/* ── Admin layout: compact page titles on every screen size ─────────────── */
+.qf-main h1 {
+  font-size: clamp(1.05rem, 0.85rem + 0.55vw, 1.3rem);
+  line-height: 1.25;
+}
+
+.qf-main h1.font-display {
+  font-size: clamp(1.1rem, 0.9rem + 0.55vw, 1.35rem);
+}
+
+/* Column-title rows that pin to the top of the main scrolling workspace.
+   Do not place these tables inside an overflow-x/hidden ancestor: that would
+   become the sticky containing block and prevent page-scroll pinning. */
+.qf-sticky-column-head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #f8fafc;
+  box-shadow: 0 1px 0 #d0d5dd, 0 4px 8px rgba(16, 24, 40, .06);
+}
+.qf-sticky-column-head th {
+  background: #f8fafc;
+}
+
+@media (max-width: 639px) {
+  .qf-main .rounded-2xl,
+  .qf-main .rounded-3xl {
+    border-radius: 16px;
+  }
+}
+
+/* Registration instructions (components/InstructionBox.jsx): tidy steps,
+   wrapped links, nothing wider than the card. */
+.qf-instruction {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.qf-instruction p { margin: 0; }
+.qf-instruction p + p,
+.qf-instruction p + ol, .qf-instruction p + ul,
+.qf-instruction ol + p, .qf-instruction ul + p { margin-top: 0.35em; }
+.qf-instruction a { color: #2554C7; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.qf-instruction strong, .qf-instruction b { color: #101828; }
+.qf-instruction img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.25em 0; }
+.qf-instruction table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.qf-instruction td, .qf-instruction th { border: 1px solid #E4E7EC; padding: 2px 6px; }
+.qf-instruction ol, .qf-instruction ul { list-style: none; margin: 0; padding: 0; }
+.qf-instruction ol { counter-reset: qf-step; }
+.qf-instruction li { position: relative; padding-left: 1.75em; margin: 0.2em 0; }
+.qf-instruction ol > li { counter-increment: qf-step; }
+.qf-instruction ol > li::before {
+  content: counter(qf-step);
+  position: absolute; left: 0; top: 0.12em;
+  width: 1.35em; height: 1.35em; border-radius: 9999px;
+  background: #E0EAFF; color: #1D3FA8;
+  font-size: 0.78em; font-weight: 800; line-height: 1.35em; text-align: center;
+}
+.qf-instruction ul > li::before {
+  content: "";
+  position: absolute; left: 0.45em; top: 0.6em;
+  width: 0.4em; height: 0.4em; border-radius: 9999px; background: #2554C7;
+}
+
+/* Instruction pop card: fade in, slide up (phone) / scale in (PC) */
+@keyframes qf-pop-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes qf-pop-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes qf-pop-scale { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.qf-pop-backdrop { animation: qf-pop-fade .15s ease-out; }
+.qf-pop-card { animation: qf-pop-up .2s ease-out; }
+@media (min-width: 640px) { .qf-pop-card { animation-name: qf-pop-scale; } }
+@media (prefers-reduced-motion: reduce) { .qf-pop-backdrop, .qf-pop-card { animation: none; } }
+
+/* the card preview always uses the box's own (compact) size — text pasted
+   from the editor keeps bold / colour, but not its large font size */
+.qf-instruction-preview *,
+.qf-instruction-preview *::before {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.qf-instruction-preview h1, .qf-instruction-preview h2, .qf-instruction-preview h3 { font-weight: 800; margin: 0; }
+.qf-instruction-preview li { margin: 0; }
+.qf-instruction-preview p + p, .qf-instruction-preview p + ol, .qf-instruction-preview p + ul { margin-top: 0; }
+
+/* Top search / filter box that stays put while a list scrolls under it.
+   The wrapper also covers the main area's top padding (--qf-pt, set on
+   <main>) with a blur, so rows passing above the box are blurred, not sharp. */
+.qf-sticky-bar {
+  position: sticky;
+  top: calc(var(--qf-pt, 0px) * -1);
+  z-index: 40; /* above the list's sticky column titles (30), so a filter card is never covered */
+  margin-top: calc(var(--qf-pt, 0px) * -1);
+  padding-top: var(--qf-pt, 0px);
+  padding-bottom: 6px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: linear-gradient(to bottom, rgb(248 250 252 / 0.78), rgb(248 250 252 / 0.45));
+}
+
+@media (max-width: 767px) {
+  .qf-main .qf-sticky-bar.tasks-page-toolbar {
+    position: static;
+    margin-top: 0;
+    padding-top: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* report list: a coloured title row with bold white titles */
+.qf-sticky-column-head.qf-head-indigo,
+.qf-sticky-column-head.qf-head-indigo th {
+  background: #4f46e5;
+  color: #fff;
+}
+
+/* DateInput: the browser's date box with its own text hidden — the shown
+   text is our 13/10/2026 overlay (Chrome would show mm/dd/yyyy) */
+.qf-date-native { color: transparent; }
+.qf-date-native::-webkit-datetime-edit { opacity: 0; }
+.qf-date-native::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+.qf-date-native:focus { color: transparent; }
+
+/* empty report time box: the "--:-- --" is hidden, an example time shows instead */
+.qf-time-empty::-webkit-datetime-edit { opacity: 0; }
+.qf-time-empty:focus::-webkit-datetime-edit { opacity: 1; }
+
+/* a wide table that turns into one card per row on phones (no sideways scrolling): td[data-label] shows its
+   column name above the value, .qf-stack-half puts two short cells side by side, .qf-stack-join / -cont glue a
+   row to the next one (one card) */
+@media (max-width: 767px) {
+  .qf-stack { min-width: 0 !important; border-spacing: 0; }
+  .qf-stack colgroup, .qf-stack thead { display: none; }
+  .qf-stack, .qf-stack tbody { display: block; width: 100%; }
+  .qf-stack tr { display: flex; flex-wrap: wrap; width: 100%; }
+  .qf-stack tr { margin-bottom: 10px; overflow: hidden; border: 1px solid #cbd5e1; border-radius: 12px; }
+  .qf-stack tr.qf-stack-join { margin-bottom: 0; border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .qf-stack tr.qf-stack-cont { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+  .qf-stack td { display: block; width: 100%; border-right: 0 !important; text-align: left; }
+  .qf-stack td.qf-stack-half { width: 50%; }
+  .qf-stack td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 2px; padding: 0 2px;
+    font-size: 10px; font-weight: 800; letter-spacing: .03em; color: #64748b; text-align: left;
+  }
+  .qf-stack td.\!p-0[data-label]::before { padding: 6px 8px 0; }
+  .qf-stack td.guest-history-type-cell { text-align: right; }
+}
+
+/* ── Light mode: warm page background #FAF9F5 (user's choice, 2026-11-20) ───────────────────────────────────
+   Only page-level surfaces turn warm — the app body, the shell behind the pages, the sidebar, the top bars, the
+   login screens and full-page panels. Cards, inputs, menus and composers stay white so they stand out.
+   A page can mark its own full-height background with data-surface="page". Dark mode is untouched (html.dark). */
+html:not(.dark) body,
+html:not(.dark) #root,
+html:not(.dark) .h-screen.bg-\[\#F8FAFC\],
+html:not(.dark) .qf-sidebar,
+html:not(.dark) .qf-topbar,
+html:not(.dark) .h-screen > header.md\:hidden,
+html:not(.dark) [data-surface="page"],
+html:not(.dark) .min-h-screen.bg-\[\#F7F9FC\],
+html:not(.dark) .min-h-screen.bg-slate-50,
+html:not(.dark) .min-h-screen.bg-bg,
+/* full-page chat panels (AI চ্যাট full view, internal chat conversation pane) — current markup */
+html:not(.dark) .qf-main .relative.flex.h-full.min-h-0.w-full.overflow-hidden.rounded-xl.bg-white,
+html:not(.dark) .qf-main .flex.h-full.flex-col.overflow-hidden.bg-white {
+  background-color: #FAF9F5;
+}
+
+/* ── Phone bars that hide on scroll (AdminApp + MobileBottomNav + hooks/useHideOnScroll.js) ──────────────────
+   Only below md (768px) — the PC layout is untouched. The bars move with transform only; no colour is set here.
+   The work area (<main>) keeps the top bar's room as padding, so nothing jumps when a bar slides away. */
+.qf-shell { height: 100vh; height: 100dvh; } /* dvh: the phone's address bar growing / shrinking does not jump the layout */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); } /* viewport-fit=cover: nothing under a side notch */
+
+@media (max-width: 767px) {
+  .qf-shell { --qf-hd: calc(48px + env(safe-area-inset-top)); --qf-bar-ms: 220ms; }
+  .qf-shell.qf-no-mhead { --qf-hd: 0px; }
+
+  header.qf-mtop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 45; /* above the pages' sticky filter bars (40) */
+    height: var(--qf-hd);
+    padding-top: env(safe-area-inset-top);
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    transition: transform var(--qf-bar-ms) ease;
+  }
+  header.qf-mtop.qf-mtop-under { z-index: 30; } /* side menu open: its dark backdrop (40) covers the bar, as before */
+  header.qf-mtop[data-mbars="hidden"] { transform: translateY(-100%); }
+  /* every button in the bar can be tapped on at least 44×44 px (the drawn size stays) */
+  header.qf-mtop > button,
+  header.qf-mtop > div > button,
+  header.qf-mtop > div > div > button { position: relative; }
+  header.qf-mtop > button::after,
+  header.qf-mtop > div > button::after,
+  header.qf-mtop > div > div > button::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  main.qf-main.qf-main-m {
+    --qf-shift: 0px;
+    padding-top: calc(var(--qf-hd) + var(--qf-pt, 0px));
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    transition: none;
+  }
+  main.qf-main.qf-main-m[data-mbars="hidden"] { --qf-shift: var(--qf-hd); }
+  /* things pinned to the top of the work area sit under the top bar, and move up when it hides
+     (the move waits until the bar has slid back in, so they are never seen jumping over it) */
+  main.qf-main-m .qf-sticky-bar {
+    top: calc(var(--qf-pt, 0px) * -1 - var(--qf-shift));
+    transition: top 0s linear var(--qf-bar-ms);
+  }
+  main.qf-main-m .qf-sticky-column-head,
+  main.qf-main-m .qf-stick-top {
+    top: calc(0px - var(--qf-shift));
+    transition: top 0s linear var(--qf-bar-ms);
+  }
+  main.qf-main-m[data-mbars="hidden"] :is(.qf-sticky-bar, .qf-sticky-column-head, .qf-stick-top) { transition-delay: 0s; }
+
+  .qf-mbot,
+  .qf-mbot-strip { transition: transform var(--qf-bar-ms, 220ms) ease; }
+  .qf-mbot[data-mbars="hidden"] { transform: translateY(calc(100% + env(safe-area-inset-bottom) + 24px)); }
+  .qf-mbot-strip[data-mbars="hidden"] { transform: translateY(100%); }
+}
+/* a page took the whole phone screen (useHideMobileBars — a chat / Social Inbox conversation is open):
+   both bars away and their room goes to the page; keyboard focus in a bar still brings it back */
+@media (max-width: 767px) {
+  .qf-shell.qf-bars-off main.qf-main.qf-main-m {
+    --qf-shift: 0px;
+    /* only the bars' room goes; the page's own top padding stays (Social Inbox cancels it with its own margin) */
+    padding-top: calc(env(safe-area-inset-top) + var(--qf-pt, 0px));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .qf-shell.qf-bars-off header.qf-mtop:has(:focus-visible),
+  .qf-shell.qf-bars-off .qf-mbot:has(:focus-visible) { transform: none; }
+}
+/* phone held sideways: a lower top bar (the bottom bar gets lower in MobileBottomNav) */
+@media (max-width: 767px) and (max-height: 500px) {
+  .qf-shell { --qf-hd: calc(40px + env(safe-area-inset-top)); }
+}
+/* "reduce motion": the bars just appear / disappear */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .qf-shell { --qf-bar-ms: 0ms; }
+}
+
+/* ── Fixed-size list columns (Tasks, Follow-ups, Guests) ──────────────────
+   Every column keeps the width given in the table's <colgroup>; a very long
+   text never widens a column or makes a row tall: it is cut with "…" (the
+   full text shows on hover). `qf-clamp-2` = up to 2 lines (remarks).
+   `qf-cell-free` = buttons / date pickers that must not be clipped. */
+.list-scroll-area > table.qf-fixed-cols,
+.single-row-list > table.qf-fixed-cols,
+table.qf-fixed-cols {
+  table-layout: fixed !important;
+  width: 100% !important;
+  min-width: var(--qf-cols-min, 900px) !important;
+}
+
+table.qf-fixed-cols th,
+table.qf-fixed-cols td {
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+table.qf-fixed-cols td :where(div, span, b, strong, p, a) {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+table.qf-fixed-cols td .qf-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+table.qf-fixed-cols td.qf-cell-free {
+  overflow: visible;
+  white-space: normal !important;
+}
+
+table.qf-fixed-cols td.qf-cell-free :where(div, span, b, strong, p, a) {
+  overflow: visible;
+  white-space: normal;
+}
+
+/* Quantum AI mark (user, 19 Dec 2026: the AI chat agent's icon) — used like a Tabler icon: <i class="ti ti-quantum-ai" />.
+   The traced logo is a mask, so it takes the text colour (currentColor) and the font size, like the other icons. */
+.ti-quantum-ai::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: url("./assets/quantum-ai.svg") center / contain no-repeat;
+  mask: url("./assets/quantum-ai.svg") center / contain no-repeat;
+}
+
+/* Tasks list, compact (user, 19 Dec 2026): tighter cells so the whole row fits without scrolling sideways */
+table.task-list-compact th,
+table.task-list-compact td {
+  padding-left: 0.375rem !important;
+  padding-right: 0.375rem !important;
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+table.task-list-compact thead th {
+  font-size: 10px !important;
+  letter-spacing: 0 !important;
+}
+
+/* AI chat page picture (html2canvas 1.4.1, AiChatPage.capturePage): it finds the text baseline by putting this 1×1 gif
+   beside sample text in the live page. Tailwind's preflight makes every img display:block, so the gif fell onto its
+   own line and every text in the picture was drawn too low — cut at the bottom of fields (user, 19 Dec 2026).
+   Only html2canvas uses this exact image. */
+img[src^="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"] { display: inline !important; }
+
+/* A colour chosen in JS (stage, call kind, settings tile): put it in --tone (chip: also --tone-bg / --tone-line), not in
+   an inline `color`, so dark mode can lighten it (dark-base.css). */
+.qf-tone { color: var(--tone); }
+.qf-tone-chip { background-color: var(--tone-bg); border-color: var(--tone-line); }

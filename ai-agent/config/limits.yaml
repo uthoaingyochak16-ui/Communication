@@ -1,0 +1,8 @@
+# সীমা — যেখানে প্রয়োগ হয় তা পাশে লেখা। Agent এগুলো বদলাতে পারে না।
+#
+# প্রতি tool-এ সর্বোচ্চ row: main app (hermes_agent.MAX_ROWS = 100) কাটে, mcp-server (MAX_ROWS env) আবার কাটে।
+max_rows_per_tool: 100
+#
+# রিপোর্টের প্রাপক ও সময়: main app → AI এজেন্ট → Hermes এজেন্ট (শুধু Super Admin বদলাতে পারেন; agent পারে না)।
+# দৈনিক token সীমা: main app → Hermes এজেন্ট → সংযোগ (ডিফল্ট 2,000,000)। পেরোলে দিনে একবার প্রথম রিপোর্ট-প্রাপককে ইমেইল,
+# আর "থামুন" চালু থাকলে সেদিন model proxy আর call করে না (অতিথি পুরনো agent থেকে উত্তর পান)। প্রয়োগ: hermes_agent.proxy_chat।

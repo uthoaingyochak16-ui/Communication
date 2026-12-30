@@ -1,0 +1,25 @@
+fastapi==0.139.2
+uvicorn[standard]==0.30.6
+SQLAlchemy==2.0.51
+psycopg[binary]==3.2.13
+pydantic==2.13.4
+pydantic-settings==2.14.2
+PyJWT[crypto]==2.13.0
+bcrypt==4.2.0
+python-multipart==0.0.31
+python-dotenv==1.2.2
+APScheduler==3.10.4
+httpx==0.28.1
+websockets==17.4
+alembic==1.16.5
+Pillow==12.3.0
+pywebpush==2.0.3
+pypdf==5.1.0
+fonttools==4.55.3
+imageio-ffmpeg==0.7.0
+# meaning search on this server (app/local_embed.py): no Gemini / API call
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
+# graphs in the AI chat (app/agent/graph.py)
+pandas==3.1.2

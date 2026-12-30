@@ -1,0 +1,14 @@
+; Copy this file to pbx/secrets/pjsip_extensions.conf.
+; Replace the placeholder password with: openssl rand -hex 32
+; Keep each extension in the 1000-1099 range and use a unique secret.
+
+[1001](webrtc-endpoint)
+auth=1001
+aors=1001
+callerid="Communicator 1001" <1001>
+
+[1001](webrtc-auth)
+username=1001
+password=REPLACE_WITH_RANDOM_SECRET
+
+[1001](webrtc-aor)

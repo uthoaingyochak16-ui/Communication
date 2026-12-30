@@ -1,0 +1,17 @@
+# কোন model Hermes ব্যবহার করবে — কোডে বাঁধা নয়, এখানে বদলালেই হয় (তারপর README-র "config বানানো + চালু")।
+#
+# provider: main_app (ডিফল্ট) → main app-এর নিজের AI key তালিকা (AI এজেন্ট → AI মডেল ও API কী): Claude / OpenAI /
+#           Gemini / Groq … যেটা সেখানে প্রথম চালু, backup key সহ। Key main app থেকে কখনো বের হয় না — Hermes
+#           main app-কে ডাকে (/api/hermes/llm/v1), main app provider-কে। Token-এর হিসাব main app-এ থাকে।
+#           কোন model: Hermes এজেন্ট পাতার "মডেল" ঘর (খালি = main key-এর model)।
+# provider: anthropic → Hermes সরাসরি Claude API-তে, root .env.config-এর ANTHROPIC_API_KEY দিয়ে (আলাদা key লাগবে)।
+# Local model (নিজের GPU) — দরকার নেই (ব্যবহারকারীর সিদ্ধান্ত, 2026-11-20)।
+provider: main_app
+
+main_app:
+  base_url: http://backend:8000/api/hermes/llm/v1   # main app, quantum_internal network-এ
+  timeout_seconds: 120
+
+anthropic:
+  model: claude-sonnet-5-5
+  timeout_seconds: 120

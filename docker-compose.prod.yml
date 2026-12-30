@@ -1,0 +1,52 @@
+services:
+  backend:
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    # both containers run as a normal user on ports above 1024: no Linux capabilities needed
+    cap_drop:
+      - ALL
+    environment:   
+      #DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?Set POSTGRES_USER in your env file}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your env file}@${POSTGRES_HOST:-db}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:?Set POSTGRES_DB in your env file}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?Set POSTGRES_USER in your env file}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your env file}@${POSTGRES_HOST:-db}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:?Set POSTGRES_DB in your env file}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your env file}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-1440}
+      INITIAL_ADMIN_NAME: ${INITIAL_ADMIN_NAME:-Super Admin}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:?Set INITIAL_ADMIN_EMAIL in your env file}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:?Set INITIAL_ADMIN_PASSWORD in your env file}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS in your production env file}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Set PUBLIC_BASE_URL in your production env file}
+      UPLOAD_DIR: uploads
+      SSLCOMMERZ_STORE_ID: ${SSLCOMMERZ_STORE_ID:-}
+      SSLCOMMERZ_STORE_PASSWORD: ${SSLCOMMERZ_STORE_PASSWORD:-}
+      SSLCOMMERZ_IS_SANDBOX: ${SSLCOMMERZ_IS_SANDBOX:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+      AI_MODEL: ${AI_MODEL:-claude-haiku-4-5-20251001}
+      AI_API_ENDPOINT: ${AI_API_ENDPOINT:-https://api.anthropic.com}
+      AI_API_KEY: ${AI_API_KEY:-}
+      # encrypts secret settings (SMTP/SSLCommerz/Meta/AI keys) in the database
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?Set VAULT_MASTER_KEY in your env file (openssl rand -base64 32)}
+      EMAIL_RATE_PER_MIN: ${EMAIL_RATE_PER_MIN:-60}
+      WORKFLOW_MAX_RECIPIENTS: ${WORKFLOW_MAX_RECIPIENTS:-5000}
+      ENVIRONMENT: production
+      # Tunnel wildcards are off by default; set EXTRA_ALLOWED_HOSTS for a temporary demo tunnel.
+      ALLOWED_HOSTS: ${DOMAIN:?Set DOMAIN in your production env file},${ADMIN_DOMAIN:-localhost},frontend,backend,localhost,127.0.0.1${EXTRA_ALLOWED_HOSTS:-}
+      PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-10}
+      AUTO_INITIALIZE_DATABASE: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      SLOW_REQUEST_MS: ${SLOW_REQUEST_MS:-1500}
+      # This stack always runs the backend behind the frontend server
+      # (frontend/server/app.py), which sets X-Forwarded-For itself — safe to trust here. Do not set
+      # this to true for any deployment where the backend is reachable directly.
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-true}
+      MEILI_URL: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-}
+
+  frontend:
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    # both containers run as a normal user on ports above 1024: no Linux capabilities needed
+    cap_drop:
+      - ALL

@@ -1,0 +1,152 @@
+name: quantum-registration
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-quantum_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your env file}
+      POSTGRES_DB: ${POSTGRES_DB:-quantum_registration}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - quantum_internal
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8000"
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Defaults to the internal `db` service; override POSTGRES_HOST/PORT for an external database.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-quantum_user}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-db}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-quantum_registration}
+      DB_HOST: ${POSTGRES_HOST:-db}
+      DB_PORT: ${POSTGRES_PORT:-5432}
+      DB_NAME: ${POSTGRES_DB:-quantum_registration}
+      DB_USER: ${POSTGRES_USER:-quantum_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your env file}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-1440}
+      INITIAL_ADMIN_NAME: ${INITIAL_ADMIN_NAME:-Super Admin}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:?Set INITIAL_ADMIN_EMAIL in your env file}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:?Set INITIAL_ADMIN_PASSWORD in your env file}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+      UPLOAD_DIR: uploads
+      SSLCOMMERZ_STORE_ID: ${SSLCOMMERZ_STORE_ID:-}
+      SSLCOMMERZ_STORE_PASSWORD: ${SSLCOMMERZ_STORE_PASSWORD:-}
+      SSLCOMMERZ_IS_SANDBOX: ${SSLCOMMERZ_IS_SANDBOX:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+      AI_MODEL: ${AI_MODEL:-claude-haiku-4-5-20251001}
+      AI_API_ENDPOINT: ${AI_API_ENDPOINT:-https://api.anthropic.com}
+      AI_API_KEY: ${AI_API_KEY:-}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      # Loopback hosts are required by the container healthcheck. They are not
+      # public CORS origins and remain safe behind the internal Docker network.
+      ALLOWED_HOSTS: ${DOMAIN:?Set DOMAIN in your production env file},${ADMIN_DOMAIN:-localhost},frontend,backend,localhost,127.0.0.1
+      PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-10}
+      AUTO_INITIALIZE_DATABASE: "false"
+      # encrypts secret settings (SMTP/SSLCommerz/Meta/AI keys) in the database; required in production
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?Set VAULT_MASTER_KEY in your env file (openssl rand -base64 32)}
+      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-}
+      # split domains: program links on PUBLIC_LINK_BASE_URL (no control panel there), the panel on ADMIN_BASE_URL
+      PUBLIC_LINK_BASE_URL: ${PUBLIC_LINK_BASE_URL:-}
+      ADMIN_BASE_URL: ${ADMIN_BASE_URL:-}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-20}
+      DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-30}
+      DB_STATEMENT_TIMEOUT_MS: ${DB_STATEMENT_TIMEOUT_MS:-30000}
+      STATS_CACHE_SECONDS: ${STATS_CACHE_SECONDS:-300}
+      EMAIL_RATE_PER_MIN: ${EMAIL_RATE_PER_MIN:-60}
+      WORKFLOW_MAX_RECIPIENTS: ${WORKFLOW_MAX_RECIPIENTS:-5000}
+      META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_GRAPH_VERSION: ${META_GRAPH_VERSION:-v21.0}
+      MESSENGER_PAGE_TOKEN: ${MESSENGER_PAGE_TOKEN:-}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      SLOW_REQUEST_MS: ${SLOW_REQUEST_MS:-1500}
+      LOGIN_ACCOUNT_LIMIT: ${LOGIN_ACCOUNT_LIMIT:-10}
+      PUBLIC_REGISTRATION_RATE_LIMIT: ${PUBLIC_REGISTRATION_RATE_LIMIT:-120}
+      # the backend is not published here; only the frontend server (which sets
+      # X-Forwarded-For itself) reaches it, so the header is safe to trust
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-true}
+    volumes:
+      - uploads_data:/app/uploads
+      - call_recordings_data:/app/call_recordings
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    networks:
+      - quantum_internal
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8000
+      PUBLIC_LINK_BASE_URL: ${PUBLIC_LINK_BASE_URL:-}
+      ADMIN_BASE_URL: ${ADMIN_BASE_URL:-}
+      # extra proxy ranges allowed to tell us the visitor IP (X-Forwarded-For), comma separated
+      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-}
+    # the only published port: open http://localhost:8003 (the frontend server forwards /api to the backend)
+    ports:
+      - "${FRONTEND_HOST_PORT:-${OWN_FRONTEND_HOST_PORT:-8003}}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - quantum_internal
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  quantum_internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  uploads_data:
+  call_recordings_data:
+  caddy_data:
+  caddy_config:

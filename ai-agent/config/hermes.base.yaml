@@ -1,0 +1,73 @@
+# Hermes-এর নিরাপত্তা config (Hermes v0.23.0, docs: hermes-agent.nousresearch.com, পড়া 2026-11-20)।
+# render_config.py এটা + models.yaml মিলিয়ে build/config.yaml বানায়; container প্রতিবার চালুর আগে সেটা
+# volume-এ বসানো হয় (hermes-seed) — তাই Hermes নিজে config বদলালেও পরের চালুতে Git-এর config ফেরে।
+#
+# চালু / বন্ধ এখন app থেকে: AI এজেন্ট → Hermes এজেন্ট → টুল (hermes-sync প্রতি ১৫ সেকেন্ডে এই config-এর ওপর বসায়)।
+# নিচের তালিকা শুধু FALLBACK — app-এ পৌঁছানো না গেলে বা প্রথম চালুতে: সব ক্ষতিকর ও বাড়তি-খরচের tool বন্ধ।
+# নিরাপদ বলে চালু: vision, video, skills (লেখা অনুমোদন-সাপেক্ষ), todo, session_search, clarify, delegation।
+
+timezone: Asia/Dhaka
+
+agent:
+  disabled_toolsets:
+    - terminal        # host / container-এ shell কমান্ড চালানো (+ process_manage)
+    - file            # ফাইল পড়া / লেখা / patch — container-এর ভেতরের secret (.env) পড়তে পারত
+    - code_execution  # কোড চালানো
+    - browser         # browser চালানো (লগইন vault সহ)
+    - computer_use    # desktop নিয়ন্ত্রণ
+    - cronjob         # নিজে cron বানানো
+    - connections     # নতুন integration জোড়া
+    - catalog         # নিজে নতুন MCP server install
+    - project         # desktop project
+    - desktop_ui
+    - kanban
+    - discord         # যেকোনো জায়গায় বার্তা পাঠানো
+    - discord_admin
+    - web             # web_search / web_extract — বাইরের পাতার নির্দেশ (prompt injection) ও host.docker.internal-এ পৌঁছানোর ঝুঁকি
+    - x_search
+    - memory          # অতিথির ব্যক্তিগত তথ্য Hermes-এর memory-তে যাবে না (§৫-১২)
+    - yuanbao         # বাইরের প্ল্যাটফর্মে বার্তা
+    - a2a             # বাইরের এজেন্টকে কাজ দেওয়া
+    - image_gen       # বাড়তি provider key / খরচ
+    - video_gen
+    - tts
+    - stt
+    - context_engine
+
+# Tool Search: by default Hermes hides MCP tools behind tool_search / tool_describe / tool_call (found in the local
+# e2e test, 2026-11-20). Ours are only 7 — give them to the model directly (docs: user-guide/features/tool-search).
+tools:
+  tool_search:
+    enabled: "off"
+
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+  write_approval: true
+
+skills:
+  write_approval: true      # skill লেখা /skills pending-এ আটকে থাকে, মানুষ approve করলে তবেই
+
+auxiliary:
+  background_review:
+    enabled: false          # প্রতি কথোপকথনের পর নিজে skill / memory বানানো বন্ধ
+
+cron:
+  allow_agent_scheduling: false
+
+approvals:
+  cron_mode: deny
+
+# MCP server — শুধু পড়ার tool, internal network-এ (ai-agent/mcp_server)। নাম Hermes-এ: mcp__qf__<tool>।
+# Who may see what is decided by the main app (identity from the signed ticket), not here.
+mcp_servers:
+  qf:
+    url: "http://mcp-server:8765/mcp"
+    timeout: 30
+    connect_timeout: 10
+    tools:
+      include: [search_knowledge, search_programs, get_my_registration, count_by_project,
+                generate_report_data, query_list, escalate_to_staff,
+                my_day, unread_summary, my_performance, guest_history, daily_digest]
+      prompts: false
+      resources: false

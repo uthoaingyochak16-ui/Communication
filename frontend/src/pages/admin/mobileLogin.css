@@ -1,0 +1,454 @@
+.qf-mlogin {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #EEEAE0;
+  color: #14296B;
+  color-scheme: light;
+  font-family: "DM Sans", "Noto Sans Bengali", sans-serif;
+}
+
+.qf-ml-scene {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: auto;
+  height: clamp(100px, 44.1vh, 372px);
+  max-width: 100%;
+  overflow: visible;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* the full picture is only for big phones (media query below) */
+.qf-ml-scene-full {
+  display: none;
+}
+
+.qf-ml-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  max-width: 390px;
+  box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top) + clamp(90px, calc(44.1vh - 12px), 360px)) 28px
+    calc(env(safe-area-inset-bottom) + clamp(8px, 2vh, 20px));
+}
+
+.qf-ml-title {
+  margin: 0;
+  color: #14296B;
+  font-family: "Cormorant Garamond", "Playfair Display", "Noto Sans Bengali", serif;
+  font-size: clamp(32px, 6.4vh, 54px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.qf-ml-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: clamp(4px, 1vh, 8px);
+}
+
+.qf-ml-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qf-ml-group + .qf-ml-group {
+  margin-top: clamp(8px, 1.7vh, 14px);
+}
+
+.qf-ml-label {
+  color: #14296B;
+  font-size: clamp(12px, 1.8vh, 15px);
+  font-weight: 700;
+}
+
+.qf-ml-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: clamp(38px, 5.6vh, 46px);
+  box-sizing: border-box;
+  padding: 0 6px 0 16px;
+  border: 1.5px solid #14296B;
+  border-radius: 12px;
+  background: #FBF9F3;
+  transition: box-shadow .15s, background-color .15s;
+}
+
+.qf-ml-field:focus-within {
+  border-color: #1F3E8F;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(31, 62, 143, .22);
+}
+
+.qf-ml-field > svg,
+.qf-ml-eye svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.qf-ml-field > svg,
+.qf-ml-eye {
+  color: #34416B;
+}
+
+.qf-ml-field input {
+  flex: 1;
+  min-width: 0;
+  height: calc(100% - 4px);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #14296B;
+  font-family: "DM Sans", "Noto Sans Bengali", sans-serif;
+  font-size: clamp(13px, 1.8vh, 16px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.qf-ml-field input::placeholder {
+  color: #55607F;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.qf-ml-field input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px #FBF9F3 inset;
+  -webkit-text-fill-color: #14296B;
+}
+
+.qf-ml-eye {
+  display: grid;
+  flex: 0 0 clamp(34px, 4.8vh, 40px);
+  width: clamp(34px, 4.8vh, 40px);
+  height: clamp(34px, 4.8vh, 40px);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #14296B;
+  cursor: pointer;
+}
+
+.qf-ml-eye:hover {
+  color: #14296B;
+}
+
+.qf-ml-eye:focus-visible,
+.qf-ml-cta:focus-visible,
+.qf-ml-link:focus-visible {
+  outline: 2px solid #14296B;
+  outline-offset: 3px;
+}
+
+.qf-ml-link {
+  color: #C4243C;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.qf-ml-forgot {
+  display: flex;
+  justify-content: flex-end;
+  min-height: clamp(28px, 4.5vh, 36px);
+}
+
+.qf-ml-forgot .qf-ml-link {
+  display: flex;
+  align-items: center;
+  font-size: clamp(12px, 1.6vh, 13px);
+}
+
+.qf-ml-error {
+  margin-top: 4px;
+  border-radius: 10px;
+  background: #FEF3F2;
+  color: #B42318;
+  padding: clamp(6px, 1.3vh, 10px) 10px;
+  font-size: clamp(12px, 1.7vh, 14px);
+  font-weight: 500;
+}
+
+.qf-ml-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: clamp(38px, 5.8vh, 48px);
+  margin-top: clamp(2px, .5vh, 4px);
+  border: 0;
+  border-radius: 12px;
+  background: #1F3E8F;
+  color: #FFFFFF;
+  font-family: "DM Sans", "Noto Sans Bengali", sans-serif;
+  font-size: clamp(14px, 1.9vh, 16px);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .15s, background-color .25s;
+}
+
+.qf-ml-cta:hover {
+  background: #14296B;
+}
+
+.qf-ml-cta:active {
+  transform: scale(.985);
+}
+
+.qf-ml-cta:disabled {
+  opacity: .7;
+  cursor: default;
+}
+
+.qf-ml-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid rgba(255, 255, 255, .4);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: qf-ml-spin .8s linear infinite;
+}
+
+@keyframes qf-ml-spin {
+  to { transform: rotate(360deg); }
+}
+
+.qf-ml-foot {
+  margin-top: auto;
+  padding-top: clamp(8px, 2vh, 18px);
+  color: #14296B;
+  text-align: center;
+  font-size: clamp(12px, 1.7vh, 14px);
+  line-height: 1.35;
+}
+
+.qf-ml-ink {
+  transform-origin: 100% 60%;
+  animation: qf-ml-ink-in 3s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.qf-ml-bleed {
+  transform-origin: 100% 50%;
+  animation: qf-ml-bleed 9s ease-in-out infinite alternate;
+}
+
+.qf-ml-bleed-slow {
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+.qf-ml-water {
+  transform-origin: 100% 0;
+  animation: qf-ml-ink-in 3.4s .3s cubic-bezier(.2, .8, .2, 1) both,
+    qf-ml-ripple 7s 3.5s ease-in-out infinite alternate;
+}
+
+.qf-ml-house {
+  animation: qf-ml-fade-in 2s 1.2s both;
+}
+
+.qf-ml-tree {
+  transform-origin: 332px 214px;
+  animation: qf-ml-tree 6s ease-in-out infinite alternate;
+}
+
+.qf-ml-shimmer {
+  animation: qf-ml-shimmer var(--duration, 4s) ease-in-out infinite alternate;
+}
+
+.qf-ml-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: qf-ml-petal var(--duration, 8s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.qf-ml-boat {
+  animation: qf-ml-boat 46s ease-in-out infinite alternate;
+}
+
+.qf-ml-boat-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: qf-ml-boat-bob 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes qf-ml-ink-in {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes qf-ml-bleed {
+  from { transform: scale(.97, .99); }
+  to { transform: scale(1.05, 1.02); }
+}
+
+@keyframes qf-ml-ripple {
+  from { transform: skewX(0) scaleX(1); }
+  to { transform: skewX(-1.6deg) scaleX(1.03); }
+}
+
+@keyframes qf-ml-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes qf-ml-tree {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+@keyframes qf-ml-shimmer {
+  from { transform: translateX(-8px); opacity: .35; }
+  to { transform: translateX(8px); opacity: .9; }
+}
+
+@keyframes qf-ml-petal {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(-26px, 62px) rotate(200deg); opacity: 0; }
+}
+
+@keyframes qf-ml-boat {
+  from { transform: translateX(0); }
+  to { transform: translateX(130px); }
+}
+
+@keyframes qf-ml-boat-bob {
+  from { transform: rotate(-1.5deg) translateY(0); }
+  to { transform: rotate(1.5deg) translateY(1px); }
+}
+
+/* big phones (user's request): the same picture with the blue beside the house and the water across the whole
+   width (FullInkWashArtwork) instead of the small phones' half picture, at full screen width (at most 52% of the height). Height 600, not 760: inside a phone
+   browser the address / tool bars leave only ~620-700 px. Small phones (< 390 wide) keep the rules above.
+   100dvh - 290px: the form (title to the sign-up line) always keeps its ~290 px, also on short screens. */
+@media (min-width: 390px) and (min-height: 501px) {
+  .qf-ml-scene-half {
+    display: none;
+  }
+
+  .qf-ml-scene-full {
+    display: block;
+  }
+
+  .qf-ml-scene {
+    left: 0;
+    width: 100vw;
+    height: min(calc(100vw * 372 / 390), 52vh, calc(100dvh - 290px));
+    max-width: none;
+    transform: none;
+  }
+
+  .qf-ml-body {
+    padding-top: calc(env(safe-area-inset-top) + min(calc(100vw * 372 / 390), 52vh, calc(100dvh - 290px)) - 12px);
+  }
+}
+
+@media (max-width: 350px) {
+  .qf-ml-body {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+@media (max-height: 500px) {
+  .qf-ml-scene {
+    height: clamp(70px, 24vh, 110px);
+  }
+
+  .qf-ml-body {
+    padding-top: calc(env(safe-area-inset-top) + clamp(64px, calc(24vh - 8px), 100px));
+    padding-bottom: calc(env(safe-area-inset-bottom) + 4px);
+  }
+
+  .qf-ml-title {
+    font-size: clamp(24px, 8vh, 32px);
+  }
+
+  .qf-ml-form {
+    margin-top: 2px;
+  }
+
+  .qf-ml-group,
+  .qf-ml-group + .qf-ml-group {
+    gap: 2px;
+  }
+
+  .qf-ml-group + .qf-ml-group {
+    margin-top: 6px;
+  }
+
+  .qf-ml-field {
+    height: clamp(34px, 9vh, 38px);
+  }
+
+  .qf-ml-eye {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .qf-ml-forgot {
+    min-height: 26px;
+  }
+
+  .qf-ml-cta {
+    height: 34px;
+    margin-top: 2px;
+  }
+
+  .qf-ml-foot {
+    padding-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qf-ml-ink,
+  .qf-ml-bleed,
+  .qf-ml-water,
+  .qf-ml-house,
+  .qf-ml-tree,
+  .qf-ml-shimmer,
+  .qf-ml-petal,
+  .qf-ml-boat,
+  .qf-ml-boat-bob {
+    animation: none !important;
+  }
+
+  .qf-ml-petal {
+    opacity: .8;
+  }
+
+  .qf-ml-spinner {
+    animation-duration: 2.4s;
+  }
+}

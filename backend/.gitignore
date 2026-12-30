@@ -1,0 +1,8 @@
+# Local-only debugging scripts (hardcoded credentials, DB dumps, etc.) — never commit these.
+scripts/local-only/
+
+__pycache__/
+*.pyc
+.env
+*.db
+uploads/
